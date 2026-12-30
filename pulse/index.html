@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulse: run every job from request to paid</title>
+<meta name="description" content="Pulse is one place for a service business to run its requests, leads, projects, stock and payments. Priced in rand, with a 14-day trial.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="../img/icon.png">
+<link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="page.css">
+<script>document.documentElement.classList.add('js',matchMedia('(prefers-reduced-motion:reduce)').matches?'still':'motion')</script>
+<script src="page.js" defer></script>
+</head>
+<body>
+<header class="wrap pl-top"><a href="../"><img src="../img/logo.svg" width="1920" height="792" alt="Pulse Labs"></a><a href="../#talk">Contact</a></header>
+
+<main>
+<section class="hero" id="hero">
+  <canvas aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>Every job on one line, from request to paid.</h1>
+    <p>Pulse is one place for a service business to run its requests, leads, projects, stock and payments. Priced in rand.</p>
+    <div class="acts">
+      <a class="pl-button" href="https://usepulseapp.com/">Open Pulse</a>
+      <a class="ask" href="https://wa.me/27690275811?text=Hi%20Pulse%20Labs%2C%20tell%20me%20more%20about%20Pulse.">Ask about Pulse</a>
+    </div>
+  </div>
+  <div class="field">
+    <ul class="scraps">
+      <li><b>Requests</b><span class="mess chat" aria-hidden="true">Geyser is leaking again!!</span></li>
+      <li class="in"><b>Leads</b><span class="mess note" aria-hidden="true">Call back about the quote</span></li>
+      <li><b>Projects</b><span class="mess mail" aria-hidden="true">Re: Re: Fwd: who is on site?</span></li>
+      <li class="in"><b>Stock</b><span class="mess cell" aria-hidden="true">stock_list_new(2)</span></li>
+      <li><b>Payments</b><span class="mess slip" aria-hidden="true">Did they ever pay?</span></li>
+    </ul>
+    <button type="button" class="toggle" hidden>Connect it</button>
+  </div>
+</section>
+
+<div class="turn" aria-hidden="true"><i></i><i></i></div>
+
+<section class="ride" id="ride" aria-labelledby="ride-h">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="wrap pick">
+      <h2 id="ride-h">Drop in a job. Follow it to paid.</h2>
+      <p class="sample">Sample jobs, sample amounts</p>
+      <form hidden>
+        <fieldset>
+          <legend>Choose a job</legend>
+          <label><input type="radio" name="job" value="geyser" checked><span>Leaking geyser</span></label>
+          <label><input type="radio" name="job" value="sign"><span>A sign to print</span></label>
+          <label><input type="radio" name="job" value="lodge"><span>Lodge to get ready</span></label>
+          <label><input type="radio" name="job" value="own"><span>Your own job</span></label>
+        </fieldset>
+        <div class="own" hidden>
+          <input type="text" maxlength="48" aria-label="Your own job. It stays on this page." placeholder="Fix the gate motor" autocomplete="off" enterkeyhint="go">
+          <button type="submit">Drop it in</button>
+        </div>
+      </form>
+    </div>
+    <ol class="steps">
+      <li>
+        <div class="thing t-ask"><p data-f="ask">The geyser is leaking. Can someone come today?</p></div>
+        <div class="say"><h3>Request</h3><p>A client fills in your form, or someone on the team logs it. It is no longer lost in a chat.</p></div>
+      </li>
+      <li>
+        <div class="thing t-owner"><p><b data-f="owner">Plumber on duty</b><br><span data-f="due">Due today, 16:00</span></p></div>
+        <div class="say"><h3>Owner</h3><p>The job goes to one person, with a due date. You can see who has it.</p></div>
+      </li>
+      <li>
+        <div class="thing t-steps"><p><b data-f="a">Quoted</b> <b data-f="b">On site</b> <b data-f="c">Fixed</b></p></div>
+        <div class="say"><h3>Project</h3><p>Files, approvals and milestones stay with the job as it moves.</p></div>
+      </li>
+      <li>
+        <div class="thing t-stock"><p><b class="count">3</b> <span><span data-f="item">geyser valves</span> left</span></p></div>
+        <div class="say"><h3>Stock</h3><p>One comes off the shelf. Stock is kept in the same place as the job, so you know what is left.</p></div>
+      </li>
+      <li>
+        <div class="thing t-bill"><dl><div><dt data-f="l1">Labour</dt><dd data-f="r1">R1 450</dd></div><div><dt data-f="l2">Valve</dt><dd data-f="r2">R680</dd></div><div class="sum"><dt>Total</dt><dd data-f="sum">R2 130</dd></div></dl></div>
+        <div class="say"><h3>Invoice</h3><p>You make the invoice from the work. Nobody types the job in again.</p></div>
+      </li>
+      <li>
+        <div class="thing t-paid"><p><b data-f="sum">R2 130</b><br>paid</p></div>
+        <div class="say"><h3>Paid</h3><p>Connect your own PayFast account to collect payment. The whole history stays with the client.</p></div>
+      </li>
+    </ol>
+    <div class="rider" aria-hidden="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d=""/></svg></div>
+  </div>
+</section>
+
+<div class="turn" aria-hidden="true"><i></i><i></i></div>
+
+<section class="rows" id="health" aria-labelledby="health-h">
+  <canvas aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2 id="health-h">See which branch needs you.</h2>
+    <p class="lead">Pulse gives every branch a health score. Here a calm line is a healthy branch, and a restless one wants a phone call. Sample figures.</p>
+    <ul>
+      <li><p><b>Cape Town</b><span>92, healthy</span><small>R214k revenue, 28 projects</small></p><div class="trace" data-health="92"></div></li>
+      <li><p><b>Johannesburg</b><span>76, needs attention</span><small>R188k revenue, 31 projects</small></p><div class="trace" data-health="76"></div></li>
+      <li><p><b>Durban</b><span>64, needs attention</span><small>R84k revenue, 12 projects</small></p><div class="trace" data-health="64"></div></li>
+    </ul>
+    <div class="screen">
+      <div>
+        <h2>Know before the first call.</h2>
+        <p>Open Pulse in the morning and see what is late, what is owed and which stock is low. You don’t have to ask around first.</p>
+        <p>There are apps for Mac, Windows and Android. On an iPhone, open Pulse in Safari and add it to your Home Screen. The App Store app is not out yet. Any browser works too.</p>
+      </div>
+      <figure><img loading="lazy" src="../img/pulse.png" width="700" height="976" alt="Pulse on its Today at a glance screen: money in this month, projects at risk, open requests, overdue invoices and low stock"><figcaption>The app, with sample figures</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="turn" aria-hidden="true"><i></i><i></i></div>
+
+<section class="rows price" id="price" aria-labelledby="price-h">
+  <canvas aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2 id="price-h">Pay in rand, by the size of your team.</h2>
+    <p class="lead">One beat for each person. Try it for 14 days without a card.</p>
+    <ul>
+      <li><p><b>Solo</b><span>R499 a month</span><small>1 person, 20 active projects, 5 GB for files</small></p><div class="trace" data-beats="1"></div></li>
+      <li><p><b>Team</b><span>R999 a month</span><small>5 people, 30 active projects, 10 GB for files</small></p><div class="trace" data-beats="5"></div></li>
+      <li><p><b>Business</b><span>R2 499 a month</span><small>20 people, no project limit, 100 GB for files, more than one branch</small></p><div class="trace" data-beats="20"></div></li>
+    </ul>
+    <p class="fine">Solo comes with a place for leads. On Team, you add the Growth tools for that. Extra branches on Business are R450 a month each. Prices as shown on <a href="https://usepulseapp.com/pricing">usepulseapp.com</a> on 30 December 2026.</p>
+  </div>
+</section>
+
+<div class="turn" aria-hidden="true"><i></i><i></i></div>
+
+<section class="close" id="close">
+  <canvas aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2>What is your next job?</h2>
+    <div class="acts">
+      <a class="pl-button" href="https://usepulseapp.com/">Open Pulse</a>
+      <a class="ask" href="https://wa.me/27690275811?text=Hi%20Pulse%20Labs%2C%20tell%20me%20more%20about%20Pulse.">Ask about Pulse</a>
+    </div>
+  </div>
+  <div class="field"></div>
+</section>
+</main>
+
+<footer class="pl-end"><div class="wrap"><nav aria-label="Products"><a href="../photo-finder/">Photo Finder</a><a href="../camera-to-phone/">Camera to phone</a><a href="../field-monitor/">Field Monitor</a><a href="../pulse/" aria-current="page">Pulse</a><a href="../rebuild/">Rebuild</a><a href="../media-grabber/">Media Grabber</a></nav><p>© 2026 Pulse Labs (Pty) Ltd, registration 2026/308956/07.</p></div></footer>
+</body>
+</html>

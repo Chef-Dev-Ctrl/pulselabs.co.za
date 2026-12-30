@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Camera to phone: sends your event photos while you shoot</title>
+<meta name="description" content="An Android app for event photographers. Photos go from the camera to the phone in your pocket, get their light adjusted, and go on to the event’s gallery while you keep shooting.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="../img/icon.png">
+<link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="page.css">
+<noscript><style>.controls,.count,.hint,.shutter,#wipe{display:none!important}</style></noscript>
+</head>
+<body>
+<header class="wrap pl-top"><a href="../"><img src="../img/logo.svg" width="1920" height="792" alt="Pulse Labs"></a><a href="../#talk">Contact</a></header>
+
+<!-- One coordinate system, 360 x 440, for the trousers in the first screen and the close-up after it -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="cloth" x1="0" y1="0" x2="1" y2=".25"><stop offset="0" stop-color="#1c3540"/><stop offset=".62" stop-color="#254651"/><stop offset="1" stop-color="#0f2028"/></linearGradient>
+    <linearGradient id="patchcloth" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#2f5562"/><stop offset="1" stop-color="#1b343f"/></linearGradient>
+    <pattern id="twill" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0V3" stroke="#a9d3da" stroke-opacity=".17" stroke-width="1.1"/></pattern>
+    <linearGradient id="dusk" gradientUnits="userSpaceOnUse" x1="0" y1="425" x2="0" y2="545"><stop offset="0" stop-color="#0a0a0a" stop-opacity="0"/><stop offset="1" stop-color="#0a0a0a"/></linearGradient>
+    <linearGradient id="side"><stop offset="0" stop-color="#0a0a0a"/><stop offset="1" stop-color="#0a0a0a" stop-opacity="0"/></linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <symbol id="hip" viewBox="0 0 360 440" overflow="visible">
+    <path id="hipshape" d="M-60 274C20 266 120 264 196 272C212 318 222 420 214 560H-60Z" fill="url(#cloth)"/>
+    <path d="M-60 274C20 266 120 264 196 272C212 318 222 420 214 560H-60Z" fill="url(#twill)"/>
+    <path d="M-60 299C20 291 120 289 202 297" fill="none" stroke="#0a161b" stroke-width="2"/>
+    <g fill="none" stroke="#e0a35a" stroke-width="1.3" stroke-dasharray="4 2.4"><path d="M-60 279C20 271 120 269 196 277"/><path d="M-60 295C20 287 120 285 201 293"/><path d="M203 301C213 340 220 430 209 560"/></g>
+    <g fill="#2f5562" stroke="#0a161b"><path d="M18 266h12v38h-12zM170 264h12v38h-12z"/></g>
+    <g fill="none" stroke="#e0a35a" stroke-width="1.2" stroke-dasharray="4 2.4"><path d="M20.500 268v34M27.500 268v34M172.500 266v34M179.500 266v34"/></g>
+  </symbol>
+  <symbol id="handset" viewBox="0 0 360 440" overflow="visible">
+    <rect x="69" y="262" width="78" height="164" rx="11" fill="#050807" stroke="#7d8984" stroke-width="1.4"/>
+    <rect class="screen" x="73" y="266" width="70" height="156" rx="8" fill="#0f1615"/>
+    <circle cx="108" cy="273" r="1.900" fill="#33403c"/>
+  </symbol>
+  <symbol id="patch" viewBox="0 0 360 440" overflow="visible">
+    <path d="M36 332C80 337 136 337 180 332L176 440H40Z" fill="#000" opacity=".4" transform="translate(0 -4)"/>
+    <path d="M36 332C80 337 136 337 180 332L175 470L108 500L41 470Z" fill="url(#patchcloth)"/>
+    <path d="M36 332C80 337 136 337 180 332L175 470L108 500L41 470Z" fill="url(#twill)"/>
+    <g fill="none" stroke="#e0a35a" stroke-width="1.4" stroke-dasharray="4 2.400"><path d="M38 343C82 348 134 348 178 343"/><path d="M38 347.500C82 352.500 134 352.500 178 347.500"/><path d="M41 336L46 470M175 336L170 470"/></g>
+    <g fill="#c98a45" stroke="#5a3815" stroke-width=".8"><circle cx="42" cy="339" r="3"/><circle cx="174" cy="339" r="3"/></g>
+  </symbol>
+</svg>
+
+<main id="take">
+<section class="first wrap">
+  <div class="say">
+    <h1>Keep shooting. <span>The photos send themselves.</span></h1>
+    <p>An Android app for event photographers. We are still testing it at our own shoots.</p>
+    <a class="pl-button" href="https://wa.me/27690275811?text=Hi%20Pulse%20Labs%2C%20tell%20me%20more%20about%20Camera%20to%20phone.">Ask about Camera to phone</a>
+  </div>
+  <div class="machine" id="machine">
+    <svg class="back" viewBox="0 0 360 440" aria-hidden="true">
+      <defs><linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3230"/><stop offset=".2" stop-color="#1b201f"/><stop offset="1" stop-color="#121615"/></linearGradient></defs>
+      <path d="M86 22L98 4Q101 0 106 0H164Q169 0 172 4L184 22Z" fill="#232928"/><rect x="112" y="7" width="46" height="13" rx="4" fill="#050706"/>
+      <rect x="0" y="18" width="360" height="200" rx="24" fill="url(#body)" stroke="#3b4441"/>
+      <path d="M252 19H336Q359 19 359 42V194Q359 217 336 217H252Q262 118 252 19Z" fill="#0e1211"/>
+      <rect x="11" y="30" width="236" height="162" rx="8" fill="#000" stroke="#39423f"/>
+      <g fill="#2b3331"><circle cx="24" cy="205" r="4"/><circle cx="40" cy="205" r="4"/><circle cx="56" cy="205" r="4"/></g>
+      <use href="#hip" width="360" height="440"/>
+      <path class="side" d="M-1 255H50V560H-1Z" fill="url(#side)"/>
+      <g id="handset1"><use href="#handset" width="360" height="440"/><rect class="lit" x="73" y="266" width="70" height="156" rx="8" fill="#ffb067"/></g>
+      <g class="slots" fill="none" stroke="#3a4643"></g>
+    </svg>
+    <img class="lcd" src="img/shot.jpg" width="720" height="480" alt="Drawn picture on the back of a camera: a singer on a dark stage in front of a glowing sun">
+    <canvas class="lcd" id="lcd" aria-hidden="true"></canvas>
+    <i class="slot s0" data-slot></i>
+    <canvas class="air" id="air" aria-hidden="true"></canvas>
+    <svg class="front" viewBox="0 0 360 440" aria-hidden="true"><use href="#patch" width="360" height="440"/><rect class="through" x="75" y="340" width="66" height="84" rx="9" fill="#ffb067" filter="url(#soft)"/><path d="M-60 425H224V562H-60Z" fill="url(#dusk)"/></svg>
+    <p class="galname" aria-hidden="true">The event’s gallery</p>
+    <button class="shutter" id="shutter" type="button" aria-label="Take a photo. Hold for a burst."><span></span></button>
+    <p class="hint" aria-hidden="true">Hold for a burst</p>
+  </div>
+</section>
+
+<section class="leg wrap">
+  <div class="say">
+    <h2>Your camera drops it in your pocket</h2>
+    <p>The app makes its own Wi-Fi for your camera. You connect the camera once. After that, every photo comes over by itself.</p>
+    <p>You don’t need to take the phone out. Its pocket screen is nearly black and ignores touch, until you hold the circle for two seconds.</p>
+  </div>
+  <div class="show pocket" id="pocket">
+    <svg class="back" viewBox="4 246 208 190" aria-hidden="true"><use href="#hip" width="360" height="440"/><g><use href="#handset" width="360" height="440"/><rect class="lit" x="73" y="266" width="70" height="156" rx="8" fill="#ffb067"/></g></svg>
+    <div class="slot s1" data-slot><img src="img/shot.jpg" width="720" height="480" alt="The same photo, sliding into a phone in a trouser pocket"></div>
+    <svg class="front" viewBox="4 246 208 190" aria-hidden="true"><use href="#patch" width="360" height="440"/><rect class="through" x="75" y="340" width="66" height="84" rx="9" fill="#ffb067" filter="url(#soft)"/></svg>
+  </div>
+</section>
+
+<section class="leg flip wrap">
+  <div class="say">
+    <h2>The light opens up</h2>
+    <p>The app looks at each photo and adjusts it on the phone. Shadows open, bright parts hold, and coloured stage light keeps its colour.</p>
+    <p>This photo is a drawing, adjusted with the app’s own recipe. If you like your photos as they are, switch it off.</p>
+  </div>
+  <div class="show light">
+    <div class="slot s2" data-slot><img src="img/shot.jpg" width="720" height="480" alt="The photo as the camera took it, dark"><img class="after" src="img/adjusted.jpg" width="720" height="480" alt="The same photo after the app: the crowd and the clothes can be seen"><b class="edge"></b></div>
+    <input type="range" id="wipe" min="0" max="100" value="56" aria-label="How much of the photo is shown adjusted">
+    <p class="ends"><span>Adjusted</span><span>From the camera</span></p>
+  </div>
+</section>
+
+<section class="leg wrap" id="signal">
+  <div class="say">
+    <h2>No signal? Nothing is lost</h2>
+    <p>Photos wait on your phone while you keep shooting. When the signal comes back they go out by themselves, newest first.</p>
+    <p class="count"><b id="count">0</b><span id="countword">photos waiting</span></p>
+    <div class="controls">
+      <button type="button" role="switch" aria-checked="true" id="switch"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Signal <b id="onoff">on</b></span></button>
+      <button type="button" class="shutter small" id="shutter2" aria-label="Take a photo. Hold for a burst."><span></span></button>
+    </div>
+  </div>
+  <div class="show pipe" id="pipe">
+    <svg viewBox="0 0 360 340" aria-hidden="true">
+      <rect x="8" y="4" width="172" height="332" rx="26" fill="#050807" stroke="#7d8984" stroke-width="2"/><rect x="16" y="12" width="156" height="316" rx="19" fill="#121918"/>
+      <g class="slots" fill="none" stroke="#3a4643"></g>
+    </svg>
+    <canvas id="queue" aria-hidden="true"></canvas>
+    <div class="slot s3" data-slot><img src="img/adjusted.jpg" width="720" height="480" alt="The adjusted photo on the phone, ready to go"></div>
+    <p class="galname" aria-hidden="true">The event’s gallery</p>
+  </div>
+</section>
+
+<section class="landed wrap">
+  <div class="say">
+    <h2>It’s in the gallery. You’re still shooting.</h2>
+    <p>It arrives over mobile data, full size unless your phone is running out of space. Then it leaves your phone to make room. The original stays on your camera’s card.</p>
+  </div>
+  <div class="wall" id="wall">
+    <div class="slot s4" data-slot><img src="img/adjusted.jpg" width="720" height="480" alt="The finished photo in the gallery"><button type="button" id="release">Still on your phone. Turn the signal on</button></div>
+  </div>
+</section>
+
+<section class="ready wrap">
+  <div class="phone"><img loading="lazy" src="../img/camera-to-phone.png" width="780" height="940" alt="The app getting ready: signed in, event chosen, camera connected, and Go live as the last step"></div>
+  <div>
+    <h2>Set it up once, then press Go live</h2>
+    <p>Nothing is sent until you do.</p>
+    <dl>
+      <dt>Your phone</dt><dd>Android 9 or newer. There is no iPhone app yet.</dd>
+      <dt>Your camera</dt><dd>It has to send photos by FTP over Wi-Fi. We test with a Sony A7S III.</dd>
+      <dt>Your files</dt><dd>JPEG, or uncompressed RAW from the A7S III. RAW takes longer.</dd>
+      <dt>Your data</dt><dd>About 2.3 MB a photo, measured on ten JPEGs from that camera.</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="ask wrap">
+  <h2>We’re testing it at our own shoots</h2>
+  <p>It works with a real camera, and we are still finding out what a long night asks of it. If you photograph events, tell us how you work.</p>
+  <a class="pl-button" href="https://wa.me/27690275811?text=Hi%20Pulse%20Labs%2C%20tell%20me%20more%20about%20Camera%20to%20phone.">Ask about Camera to phone</a>
+</section>
+</main>
+
+<footer class="pl-end"><div class="wrap"><nav aria-label="Products"><a href="../photo-finder/">Photo Finder</a><a href="../camera-to-phone/" aria-current="page">Camera to phone</a><a href="../field-monitor/">Field Monitor</a><a href="../pulse/">Pulse</a><a href="../rebuild/">Rebuild</a><a href="../media-grabber/">Media Grabber</a></nav><p>© 2026 Pulse Labs (Pty) Ltd, registration 2026/308956/07.</p></div></footer>
+<script src="page.js" defer></script>
+</body>
+</html>

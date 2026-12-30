@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Media Grabber: save the video, sound or photos behind a link</title>
+<meta name="description" content="A desktop app from Pulse Labs. Paste a link to your own post, look at it first, and save the video, sound or photos to your computer.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="../img/icon.png">
+<link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="page.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="wrap pl-top"><a href="../"><img src="../img/logo.svg" width="1920" height="792" alt="Pulse Labs"></a><a href="../#talk">Contact</a></header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-text">
+    <h1>Paste a link. <br>Keep the file.</h1>
+    <div>
+      <p>Media Grabber saves the video, sound or photos behind a link to your computer. <strong>It is for your own posts, and for work you have permission to use.</strong></p>
+      <a class="pl-button" href="https://wa.me/27690275811?text=Hi%20Pulse%20Labs%2C%20tell%20me%20more%20about%20Media%20Grabber.">Ask about Media Grabber</a>
+    </div>
+  </div>
+  <div class="stage-wrap needs-js">
+    <canvas class="stage" id="hero-stage" role="img" aria-label="A web address lies across the page like a piece of string. Pulled, it comes apart and becomes a strip of film, a sound wave or a stack of photos."></canvas>
+    <div class="wrap stage-tools">
+      <button type="button" class="quiet" id="hero-pull">Pull the link</button>
+      <button type="button" class="quiet" id="hero-pause" aria-pressed="false">Pause</button>
+    </div>
+  </div>
+</section>
+
+<section class="try needs-js" aria-labelledby="try-h">
+  <div class="wrap">
+    <h2 id="try-h">See what is behind it before you save it</h2>
+    <p class="lead">Pick a made-up link, or type your own. This is a drawing of how the app works, so the page never opens the link.</p>
+    <form class="paste" id="paste" autocomplete="off">
+      <input id="link" type="text" inputmode="url" spellcheck="false" autocapitalize="off" maxlength="200" aria-label="Link" value="https://example.com/my-trip/boat-at-first-light">
+      <button type="submit">Preview</button>
+    </form>
+    <div class="samples" role="group" aria-label="Made-up links to try">
+      <button type="button" data-sample="0">Boat trip</button>
+      <button type="button" data-sample="1">Band practice</button>
+      <button type="button" data-sample="2">Hike photos</button>
+    </div>
+  </div>
+  <canvas class="stage" id="try-stage" role="img" aria-label="The link, and the video, sound or photos it turns into. Saved things land on a shelf along the bottom."></canvas>
+  <div class="wrap try-tools">
+    <fieldset class="switch">
+      <legend>Save as</legend>
+      <label><input type="radio" name="kind" value="film" checked><span>Video</span></label>
+      <label><input type="radio" name="kind" value="sound"><span>Sound</span></label>
+      <label><input type="radio" name="kind" value="photos"><span>Photos</span></label>
+    </fieldset>
+    <button type="button" class="pl-button" id="save">Save MP4</button>
+    <button type="button" class="quiet" id="hear" aria-pressed="false" hidden>Hear it</button>
+    <p id="status" role="status">Nothing on the shelf yet.</p>
+  </div>
+  <p class="wrap aside">In the app, the choices depend on what the link holds. A video can be saved with sound, without sound, or as sound only. Photos come from photo posts.</p>
+</section>
+
+<section class="track" id="track" aria-labelledby="lib-h">
+  <div class="pin">
+    <div class="wrap pin-text">
+      <h2 id="lib-h">Paste a tangle. Get a tidy library.</h2>
+      <p class="lead">Put in several links and save them together. Everything you saved stays in one place, where you can search it or show one kind.</p>
+    </div>
+    <canvas class="needs-js" id="lib-stage" role="img" aria-label="Six tangled links straighten out into a list, then become six labelled items in a library: two videos, two sounds and two sets of photos."></canvas>
+    <div class="wrap needs-js">
+      <div class="filter" id="filter" role="group" aria-label="Show in the library">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="film" aria-pressed="false">Video</button>
+        <button type="button" data-f="sound" aria-pressed="false">Audio</button>
+        <button type="button" data-f="photos" aria-pressed="false">Photos</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap files" aria-labelledby="files-h">
+  <h2 id="files-h">Ordinary files, on your own computer</h2>
+  <dl>
+    <div><dt>Video</dt><dd>An MP4 in the quality you pick, with or without its sound.</dd></div>
+    <div><dt>Sound</dt><dd>An MP3 or an M4A, without the picture.</dd></div>
+    <div><dt>Photos</dt><dd>The whole set, or only the ones you tick.</dd></div>
+    <div><dt>Where</dt><dd>In a MediaGrabber folder inside your Downloads. You can choose another folder.</dd></div>
+  </dl>
+</section>
+
+<section class="wrap app" aria-labelledby="app-h">
+  <img loading="lazy" src="../img/media-grabber.png" width="1400" height="840" alt="The Media Grabber window: a box to paste a link into, with a Preview button">
+  <div>
+    <h2 id="app-h">What to know first</h2>
+    <p><strong>It runs on a Mac.</strong> There is a Windows version too. Talk to us first if that is the one you need.</p>
+    <p><strong>macOS asks once.</strong> Media Grabber is not from the App Store, so the first time you open it you have to approve it in System Settings.</p>
+    <p><strong>It is made for three places.</strong> YouTube, Instagram and Facebook. They change often, and a link will not always load. The app tells you when it can’t.</p>
+    <p><strong>Someone else made it?</strong> Ask them before you save it, and keep to the rules of the place it was posted.</p>
+  </div>
+</section>
+
+<section class="wrap ask">
+  <h2>Have posts of your own you want to keep?</h2>
+  <a class="pl-button" href="https://wa.me/27690275811?text=Hi%20Pulse%20Labs%2C%20tell%20me%20more%20about%20Media%20Grabber.">Ask about Media Grabber</a>
+  <p>Opens WhatsApp.</p>
+</section>
+</main>
+
+<footer class="pl-end"><div class="wrap"><nav aria-label="Products"><a href="../photo-finder/">Photo Finder</a><a href="../camera-to-phone/">Camera to phone</a><a href="../field-monitor/">Field Monitor</a><a href="../pulse/">Pulse</a><a href="../rebuild/">Rebuild</a><a href="../media-grabber/" aria-current="page">Media Grabber</a></nav><p>© 2026 Pulse Labs (Pty) Ltd, registration 2026/308956/07.</p></div></footer>
+<script src="page.js"></script>
+</body>
+</html>

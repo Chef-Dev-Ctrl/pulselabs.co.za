@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo Finder: find the event photos you’re in</title>
+<meta name="description" content="Take a selfie at an event. We look for the photos you’re in and send them to you by email or WhatsApp.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="../img/icon.png">
+<link rel="preload" href="../fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="page.css">
+<script src="page.js" defer></script>
+</head>
+<body>
+<header class="wrap pl-top"><a href="../"><img src="../img/logo.svg" width="1920" height="792" alt="Pulse Labs"></a><a href="../#talk">Contact</a></header>
+
+<main>
+<div class="scene" id="scene">
+  <div class="stage" id="stage">
+    <div class="first" id="first">
+      <canvas id="crowd" aria-hidden="true"></canvas>
+      <div class="wrap hero" id="hero">
+        <h1>Find yourself in the crowd</h1>
+        <p>Take a selfie at an event. We look for the photos you’re in and send them to you by email or WhatsApp.</p>
+        <div class="acts">
+          <a class="pl-button" href="https://gallery.dvlmedia.co.za/">Open Photo Finder</a>
+          <a class="quiet" href="#organisers">For organisers</a>
+        </div>
+      </div>
+      <fieldset class="who" id="who" hidden>
+        <legend>Pick who you are</legend>
+        <output id="count" aria-live="polite"></output>
+        <div class="faces" id="faces"></div>
+      </fieldset>
+    </div>
+    <div class="then wrap" id="then">
+      <div class="cap" id="capA">
+        <h2>We go through the event’s photos</h2>
+        <p>Your selfie is compared with the faces in them. Everybody else stays in the crowd.</p>
+      </div>
+      <div class="cap" id="capB">
+        <h2>Yours come to you</h2>
+        <p>The message has a link to your own page. It comes by email, or on WhatsApp where the event offers it.</p>
+      </div>
+      <div class="phone" id="phone">
+        <div class="phone-top">Pulse Labs</div>
+        <div class="msg">
+          <div class="collage" id="collage" aria-hidden="true"></div>
+          <p>Hi, the photos you asked for from Saturday night are ready. The link is just for you, so please don’t forward it.</p>
+          <span class="see" id="see">See my photos</span>
+        </div>
+      </div>
+    </div>
+    <canvas id="found" aria-hidden="true"></canvas>
+  </div>
+</div>
+
+<section class="wrap twin" aria-labelledby="notme-h">
+  <div class="words">
+    <h2 id="notme-h">Not you? Send it back</h2>
+    <p>Photo Finder can be wrong. It may show you somebody who looks like you, and it may miss a photo. Tap “Not me” and the photo leaves your page.</p>
+    <p id="toyhint" hidden>One of these four isn’t you. Which one?</p>
+  </div>
+  <div class="album" id="album" hidden></div>
+</section>
+
+<section class="wrap selfie" aria-labelledby="selfie-h">
+  <h2 id="selfie-h">Your selfie is your choice</h2>
+  <div class="selfie-grid">
+    <div class="print" id="print" hidden>
+      <canvas id="selfie" role="img" aria-label="A drawn selfie of the character you picked"></canvas>
+      <button type="button" class="line" id="shred">Take me out</button>
+      <p id="shredsay" aria-live="polite">This one is a drawing. Try it.</p>
+    </div>
+    <dl>
+      <div><dt>You decide</dt><dd>You don’t have to use Photo Finder. If you do, you must be 18 or older, and your selfie is only sent once you tick the box and press “Find my photos”.</dd></div>
+      <div><dt>What we do with it</dt><dd>With your consent, our system turns your selfie into numbers that describe your face. It measures every face in the event’s photos the same way, but only to look for people who asked us to.</dd></div>
+      <div><dt>Who checks</dt><dd>At some events, very clear matches reach you without a person looking first. Our staff check the less certain ones. When you search past events yourself, nobody checks first.</dd></div>
+      <div><dt>Who gets it</dt><dd>We don’t sell your selfie or give it to the event organiser. It is kept on servers in South Africa.</dd></div>
+      <div><dt>How long</dt><dd>A selfie for one event is deleted 90 days after we finish looking, or after 180 days if we never finish. Being found at future events is a separate choice, and then we keep it until you stop. Backup copies can last about a month longer.</dd></div>
+      <div><dt>Leaving</dt><dd>Any time, from your own page. We delete your selfie and the measurements made from it. The event’s photos stay, and so does anything you bought.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="event" id="organisers" aria-labelledby="event-h">
+  <div class="wrap event-in">
+    <div>
+      <h2 id="event-h">Have it at your event</h2>
+      <p>Your guests sign up with a selfie, even before the event starts. When the photos are in, we look for each guest who asked and send them theirs.</p>
+      <p>Their page can wear your event’s colours and logo. You don’t get their selfies or face measurements.</p>
+      <div class="swatches" id="swatches" role="group" aria-label="Try colours for your event" hidden></div>
+      <a class="event-go" href="https://wa.me/27690275811?text=Hi%20Pulse%20Labs%2C%20I%20would%20like%20to%20have%20Photo%20Finder%20at%20my%20event.">Have it at your event</a>
+      <p class="after">Opens WhatsApp</p>
+    </div>
+    <div class="poster" aria-hidden="true">
+      <div class="poster-logo">Your logo</div>
+      <div class="poster-pic"><canvas id="posterpic"></canvas></div>
+      <strong>Your event</strong>
+      <span>Take a selfie and we’ll find your photos.</span>
+      <b>Find me</b>
+    </div>
+  </div>
+</section>
+
+<section class="wrap last" aria-labelledby="last-h">
+  <h2 id="last-h">Were you there?</h2>
+  <p>You can search past events too. You take a selfie of the front and both sides of your face, and we email you a code before we show you any photos. That selfie is deleted when the search is finished.</p>
+  <p>Some photos are for sale, but you never have to buy anything.</p>
+  <a class="pl-button" href="https://gallery.dvlmedia.co.za/">Open Photo Finder</a>
+</section>
+</main>
+
+<footer class="pl-end"><div class="wrap"><nav aria-label="Products"><a href="../photo-finder/" aria-current="page">Photo Finder</a><a href="../camera-to-phone/">Camera to phone</a><a href="../field-monitor/">Field Monitor</a><a href="../pulse/">Pulse</a><a href="../rebuild/">Rebuild</a><a href="../media-grabber/">Media Grabber</a></nav><p>© 2026 Pulse Labs (Pty) Ltd, registration 2026/308956/07.</p></div></footer>
+</body>
+</html>
